@@ -1,10 +1,10 @@
-import { updateSession } from "@/lib/supabase/proxy";
+import { updateSession } from "@/src/utils/supabase.proxy";
 import { type NextRequest } from "next/server";
-
 export async function proxy(request: NextRequest) {
+  const requestId = crypto.randomUUID();
+  request.headers.set('x-request-id', requestId);
   return await updateSession(request);
 }
-
 export const config = {
   matcher: [
     /*
